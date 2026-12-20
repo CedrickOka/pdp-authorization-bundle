@@ -26,6 +26,8 @@ class OkaPDPAuthorizationExtension extends Extension
         $loader = new Loader\YamlFileLoader($container, new FileLocator(__DIR__.'/../../config'));
         $loader->load('services.yml');
 
+        $container->setParameter('policy_enforcement_point.service_name', $config['policy_enforcement_point']['service_name'] ?? null);
+
         if (true === $config['open_policy_agent']['enabled']) {
             $container
             ->setDefinition(

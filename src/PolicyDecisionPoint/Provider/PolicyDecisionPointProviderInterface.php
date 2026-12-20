@@ -10,5 +10,5 @@ use Oka\PDPAuthorizationBundle\PolicyDecisionPoint\SubjectIdentityInterface;
  */
 interface PolicyDecisionPointProviderInterface
 {
-    public function authorize(string $action, SubjectIdentityInterface $subject, ?ResourceIdentityInterface $resource = null): bool;
+    public function authorize(string $action, SubjectIdentityInterface $subject, ?ResourceIdentityInterface $resource = null, ?string $service = null): bool;
 }
