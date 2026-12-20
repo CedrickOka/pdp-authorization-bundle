@@ -20,7 +20,7 @@ class OPAPolicyDecisionPointProvider implements PolicyDecisionPointProviderInter
     ) {
     }
 
-    public function authorize(string $action, SubjectIdentityInterface $subject, ?ResourceIdentityInterface $resource = null): bool
+    public function authorize(string $action, SubjectIdentityInterface $subject, ?ResourceIdentityInterface $resource = null, ?string $service = null): bool
     {
         $input = [
             'subject' => [
@@ -35,6 +35,10 @@ class OPAPolicyDecisionPointProvider implements PolicyDecisionPointProviderInter
             $input['resource'] = [
                 'urn' => $resource->getResourceUrn(),
             ];
+        }
+
+        if (null !== $service) {
+            $input['service'] = $service;
         }
 
         $response = $this->httpClient->request(

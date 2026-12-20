@@ -15,7 +15,7 @@ use Symfony\Component\Security\Core\Authorization\Voter\VoterInterface;
  */
 class PolicyDecisionPointVoter implements VoterInterface, CacheableVoterInterface
 {
-    public function __construct(private iterable $providers)
+    public function __construct(private iterable $providers, private ?string $service = null)
     {
     }
 
@@ -49,7 +49,7 @@ class PolicyDecisionPointVoter implements VoterInterface, CacheableVoterInterfac
 
                 /** @var PolicyDecisionPointProviderInterface $provider */
                 foreach ($this->providers as $provider) {
-                    if ($provider->authorize($attribute, $user, $subject)) {
+                    if ($provider->authorize($attribute, $user, $subject, $this->service)) {
                         $vote?->addReason(sprintf('The user has "%s" attribute.', $attribute));
                         $voteResult = self::ACCESS_GRANTED;
                         break;

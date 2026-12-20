@@ -22,6 +22,11 @@ class Configuration implements ConfigurationInterface
         $rootNode
             ->addDefaultsIfNotSet()
             ->children()
+                ->arrayNode('policy_enforcement_point')
+                    ->children()
+                        ->stringNode('service_name')->defaultNull()->end()
+                    ->end()
+                ->end()
                 ->arrayNode('open_policy_agent')
                     ->canBeEnabled()
                     ->children()
